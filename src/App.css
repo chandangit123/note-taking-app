@@ -1,38 +1,111 @@
-.App {
-  text-align: center;
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f3f3;
+  padding: 20px;
+  transition: background 0.3s, color 0.3s;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.app {
+  max-width: 600px;
+  margin: auto;
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  transition: background 0.3s, color 0.3s;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+/* Dark Mode */
+.app.dark {
+  background: #1e1e1e;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.app.dark input,
+.app.dark button {
+  background: #333;
+  color: white;
+  border: 1px solid #555;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.header-actions input {
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid gray;
+}
+
+.header-actions button {
+  padding: 8px 12px;
+  cursor: pointer;
+  border: none;
+  background: #007bff;
+  color: white;
+  border-radius: 5px;
+}
+
+.note-form {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.note-form input {
+  flex: 1;
+  padding: 10px;
+}
+
+.note-form button {
+  padding: 10px 15px;
+  cursor: pointer;
+}
+
+.note-list {
+  margin-top: 20px;
+}
+
+.note {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #e2e2ff;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  transition: transform 0.2s ease-in-out;
+}
+
+.note:hover {
+  transform: scale(1.02);
+}
+
+.note input {
+  flex: 1;
+  padding: 5px;
+}
+
+.note button {
+  margin-left: 5px;
+  cursor: pointer;
+}
+
+/* Animation */
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
